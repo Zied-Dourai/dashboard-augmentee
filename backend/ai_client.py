@@ -1,15 +1,24 @@
-# backend/ai_client.py
 import os
 from typing import List, Dict, Optional
 
 from dotenv import load_dotenv
 from openai import OpenAI
 
-# Charge les variables du .env
+# NEW
+try:
+    import streamlit as st
+    STREAMLIT = True
+except ImportError:
+    STREAMLIT = False
+
 load_dotenv()
 
-# Initialise le client OpenAI
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+api_key = os.getenv("OPENAI_API_KEY")
+
+if STREAMLIT and not api_key:
+    api_key = st.secrets.get("OPENAI_API_KEY")
+
+client = OpenAI(api_key=api_key)
 
 
 def ask_dashboard_ai(
